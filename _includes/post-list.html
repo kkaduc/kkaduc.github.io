@@ -1,0 +1,18 @@
+{% assign count = posts | size %}
+{% if count == 0 %}
+<p class="empty">아직 쓴 글이 없다. 첫 글을 준비하고 있다.</p>
+{% else %}
+<ul class="posts">
+  {% for post in posts limit: max %}
+  {% assign color = "#FFFFFF" %}
+  {% assign subject = post.categories | first %}
+  {% for s in site.data.navigation.subjects %}{% if s.name == subject %}{% assign color = s.color %}{% endif %}{% endfor %}
+  <li><a href="{{ post.url | relative_url }}">
+    <i style="background: {{ color }}"></i>
+    <span class="post-subject">{{ subject }}</span>
+    <span class="post-title">{{ post.title }}</span>
+    <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y.%m.%d' }}</time>
+  </a></li>
+  {% endfor %}
+</ul>
+{% endif %}

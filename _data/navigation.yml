@@ -1,9 +1,18 @@
-main_menu:
-  - title: "전공 공부"
-    children:
-      - title: "생산관리"
-        url: "/categories/#생산관리"
-      - title: "이산수학"
-        url: "/categories/#이산수학"
-      - title: "자료구조"
-        url: "/categories/#자료구조"
+# 과목 목록. 왼쪽 메뉴, 첫 화면 그림, 글 목록의 색 점이 모두 이 파일을 따라간다.
+# 과목을 늘리려면 세 줄을 복사해서 고치고, 같은 주소의 페이지를 하나 만든다.
+subjects:
+  - name: "생산관리"
+    url: "/production/"
+    color: "#FFE98F"
+  - name: "이산수학"
+    url: "/discrete-math/"
+    color: "#BFE0F2"
+  - name: "자료구조"
+    url: "/data-structures/"
+    color: "#F9B08A"
+
+others:
+  - name: "프로젝트"
+    url: "/projects/"
+  - name: "소개"
+    url: "/about/"

@@ -1,0 +1,39 @@
+{% assign subjects = site.data.navigation.subjects %}
+{% assign n = subjects | size %}
+{% assign h = n | times: 72 %}
+{% assign mid = h | divided_by: 2 %}
+{% assign spread = n | minus: 1 | times: 11 %}
+<svg class="map-wide" viewBox="0 0 872 {{ h }}" role="group" aria-label="과목이 프로젝트로 이어지는 그림">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#000" stroke-width="1.5"/></marker>
+    <clipPath id="duck"><circle cx="44" cy="{{ mid }}" r="39"/></clipPath>
+  </defs>
+  {% for s in subjects %}
+  {% assign y = forloop.index0 | times: 72 | plus: 36 %}
+  {% assign off = forloop.index0 | times: 22 | minus: spread %}
+  {% assign side = off | abs | times: 4 | divided_by: 11 %}
+  {% assign near = mid | plus: off %}
+  {% assign x1 = 87 | minus: side %}
+  {% assign x2 = 761 | plus: side %}
+  <path d="M{{ x1 }} {{ near }}L298 {{ y }}" class="line"/>
+  <path d="M522 {{ y }}L{{ x2 }} {{ near }}" class="line"/>
+  <a href="{{ s.url | relative_url }}">
+    <rect x="300" y="{{ y | minus: 26 }}" width="220" height="52" rx="8" fill="{{ s.color }}" class="shape"/>
+    <text x="320" y="{{ y | plus: 6 }}" class="map-name">{{ s.name }}</text>
+    <text x="500" y="{{ y | plus: 6 }}" text-anchor="end" class="map-count">{{ site.categories[s.name] | size }}편</text>
+  </a>
+  {% endfor %}
+  <circle cx="44" cy="{{ mid }}" r="40" fill="#fff" class="shape"/>
+  <image href="{{ site.author.avatar | relative_url }}" x="4" y="{{ mid | minus: 40 }}" width="80" height="80" clip-path="url(#duck)" preserveAspectRatio="xMidYMid slice"/>
+  <a href="{{ '/projects/' | relative_url }}">
+    <circle cx="810" cy="{{ mid }}" r="46" fill="#F1F1F1" class="shape"/>
+    <text x="810" y="{{ mid | plus: 6 }}" text-anchor="middle" class="map-goal">프로젝트</text>
+  </a>
+</svg>
+<div class="map-tall">
+  {% for s in subjects %}
+  <a href="{{ s.url | relative_url }}" style="background: {{ s.color }}"><strong>{{ s.name }}</strong><span>{{ site.categories[s.name] | size }}편</span></a>
+  {% endfor %}
+  <svg viewBox="0 0 20 28" width="20" height="28" aria-hidden="true"><path d="M10 1V26M3 19L10 26L17 19" class="line-plain"/></svg>
+  <a class="goal" href="{{ '/projects/' | relative_url }}"><strong>프로젝트</strong></a>
+</div>

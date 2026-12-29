@@ -1,0 +1,22 @@
+<aside class="sidebar">
+  <div class="profile">
+    <a class="avatar" href="{{ '/' | relative_url }}"><img src="{{ site.author.avatar | relative_url }}" alt="{{ site.author.name }} 프로필 그림, 첫 화면으로 이동"></a>
+    <div class="profile-text">
+      <strong>{{ site.author.name }}</strong>
+      <a href="https://www.instagram.com/{{ site.author.instagram }}/" target="_blank" rel="noopener" aria-label="인스타그램 {{ site.author.instagram }}, 새 창에서 열기">@{{ site.author.instagram }}</a>
+    </div>
+  </div>
+  <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="메뉴 열기">
+  <label for="menu-toggle" class="menu-button"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M3 6H21M3 12H21M3 18H21"/></svg></label>
+  <nav class="menu" aria-label="글 분류">
+    <a href="{{ '/categories/' | relative_url }}" class="menu-all{% if page.url == '/categories/' or page.url == '/' %} is-on{% endif %}"><span>전체 글</span><span>{{ site.posts | size }}</span></a>
+    <p class="menu-title">전공 공부</p>
+    {% for s in site.data.navigation.subjects %}
+    <a href="{{ s.url | relative_url }}"{% if page.url == s.url or page.categories contains s.name %} class="is-on"{% endif %}><span>{{ s.name }}</span><span>{{ site.categories[s.name] | size }}</span></a>
+    {% endfor %}
+    <p class="menu-title">그 외</p>
+    {% for o in site.data.navigation.others %}
+    <a href="{{ o.url | relative_url }}"{% if page.url == o.url %} class="is-on"{% endif %}><span>{{ o.name }}</span></a>
+    {% endfor %}
+  </nav>
+</aside>
