@@ -1,0 +1,15 @@
+remote_theme: "mmistakes/minimal-mistakes@4.26.2"
+
+title: "카덕이의 기록"
+description: "배운 것을 코드로 짜 보고 기록하는 블로그"
+url: "https://kkaduc.github.io"
+locale: "ko-KR"
+timezone: "Asia/Seoul"
+
+author:
+  name: "카덕"
+  bio: "배우고, 만들고, 개선한다"
+
+plugins:
+  - jekyll-remote-theme
+  - jekyll-include-cache
