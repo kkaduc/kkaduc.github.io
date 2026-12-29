@@ -1,0 +1,9 @@
+main_menu:
+  - title: "전공 공부"
+    children:
+      - title: "생산관리"
+        url: "/categories/#생산관리"
+      - title: "이산수학"
+        url: "/categories/#이산수학"
+      - title: "자료구조"
+        url: "/categories/#자료구조"
