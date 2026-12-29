@@ -8,8 +8,17 @@ timezone: "Asia/Seoul"
 
 author:
   name: "카덕"
+  avatar: "/profile.png"
   bio: "배우고, 만들고, 개선한다"
 
 plugins:
   - jekyll-remote-theme
   - jekyll-include-cache
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      author_profile: true
+      sidebar:
+        nav: "main_menu"
