@@ -14,5 +14,3 @@ subjects:
 others:
   - name: "프로젝트"
     url: "/projects/"
-  - name: "소개"
-    url: "/about/"

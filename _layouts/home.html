@@ -6,6 +6,6 @@ layout: default
 {% assign posts = site.posts %}
 {% assign max = 10 %}
 {% assign total = site.posts | size %}
-<div class="list-head"><h2>글 목록</h2><span>전체 {{ total }}편</span></div>
+<div class="list-head"><h2>글 목록</h2><span>{{ total }}</span></div>
 {% include post-list.html %}
 {% if total > 10 %}<p class="more"><a href="{{ '/categories/' | relative_url }}">전체 글 보기</a></p>{% endif %}

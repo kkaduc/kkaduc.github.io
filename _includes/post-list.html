@@ -1,6 +1,6 @@
 {% assign count = posts | size %}
 {% if count == 0 %}
-<p class="empty">아직 쓴 글이 없다. 첫 글을 준비하고 있다.</p>
+<p class="empty">준비 중</p>
 {% else %}
 <ul class="posts">
   {% for post in posts limit: max %}

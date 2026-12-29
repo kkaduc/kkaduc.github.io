@@ -20,7 +20,7 @@
   <a href="{{ s.url | relative_url }}">
     <rect x="300" y="{{ y | minus: 26 }}" width="220" height="52" rx="8" fill="{{ s.color }}" class="shape"/>
     <text x="320" y="{{ y | plus: 6 }}" class="map-name">{{ s.name }}</text>
-    <text x="500" y="{{ y | plus: 6 }}" text-anchor="end" class="map-count">{{ site.categories[s.name] | size }}편</text>
+    <text x="500" y="{{ y | plus: 6 }}" text-anchor="end" class="map-count">{{ site.categories[s.name] | size }}</text>
   </a>
   {% endfor %}
   <circle cx="44" cy="{{ mid }}" r="40" fill="#fff" class="shape"/>
@@ -32,7 +32,7 @@
 </svg>
 <div class="map-tall">
   {% for s in subjects %}
-  <a href="{{ s.url | relative_url }}" style="background: {{ s.color }}"><strong>{{ s.name }}</strong><span>{{ site.categories[s.name] | size }}편</span></a>
+  <a href="{{ s.url | relative_url }}" style="background: {{ s.color }}"><strong>{{ s.name }}</strong><span>{{ site.categories[s.name] | size }}</span></a>
   {% endfor %}
   <svg viewBox="0 0 20 28" width="20" height="28" aria-hidden="true"><path d="M10 1V26M3 19L10 26L17 19" class="line-plain"/></svg>
   <a class="goal" href="{{ '/projects/' | relative_url }}"><strong>프로젝트</strong></a>
