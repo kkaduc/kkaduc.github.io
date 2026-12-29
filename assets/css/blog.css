@@ -64,12 +64,11 @@ h2 { line-height: 1.4; }
 
 @media (max-width: 1080px) { .wrap { padding: 40px 32px 64px; gap: 40px; } }
 
-/* 마우스를 올리면 노란색 */
+/* 마우스를 올리면: 목록은 연한 회색, 그림 칸은 테두리만 굵게 */
 .menu a, .posts a, .map-tall a, .map-wide a .shape { transition: background-color .15s, fill .15s, stroke-width .15s; }
 @media (hover: hover) {
-  .menu a:hover, .posts a:hover { background: #FFE98F; }
-  .map-tall a:hover { background: #FFE98F !important; }
-  .map-wide a:hover .shape { fill: #FFE98F; stroke-width: 2.5; }
+  .menu a:not(.is-on):hover, .posts a:hover { background: #F1F1F1; }
+  .map-wide a:hover .shape { stroke-width: 2.5; }
 }
 
 /* 휴대폰 */

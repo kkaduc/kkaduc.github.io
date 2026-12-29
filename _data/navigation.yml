@@ -3,13 +3,13 @@
 subjects:
   - name: "생산관리"
     url: "/production/"
-    color: "#FFE98F"
+    color: "#F4BAA3"
   - name: "이산수학"
     url: "/discrete-math/"
-    color: "#BFE0F2"
+    color: "#F4F0E2"
   - name: "자료구조"
     url: "/data-structures/"
-    color: "#F9B08A"
+    color: "#A6C8E2"
 
 others:
   - name: "프로젝트"
